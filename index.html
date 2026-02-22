@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Odliczanie do daty</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; background: #f0f0f0; }
+  #countdown { font-size: 24px; background: #fff; display: inline-block; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+
+<h1>Odliczanie do wybranej daty</h1>
+<div id="countdown"></div>
+
+<script>
+function countdown(targetDate) {
+    const now = new Date();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerHTML = "Czas minął!";
+        clearInterval(interval);
+        return;
+    }
+
+    // Obliczenia
+    const totalSeconds = Math.floor(distance / 1000);
+    const totalMinutes = Math.floor(totalSeconds / 60);
+    const totalHours = Math.floor(totalMinutes / 60);
+    const totalDays = Math.floor(totalHours / 24);
+    const years = Math.floor(totalDays / 365);
+    const months = Math.floor(totalDays / 30); // przybliżone
+    const weeks = Math.floor(totalDays / 7);
+    const days = totalDays % 30; // reszta dni po miesiącach
+    const hours = totalHours % 24;
+    const minutes = totalMinutes % 60;
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("countdown").innerHTML = 
+        years + " lat, " + months + " miesięcy, " + weeks + " tygodni, " +
+        days + " dni, " + hours + " godzin, " + minutes + " minut, " + seconds + " sekund";
+}
+
+// Wybierz swoją datę docelową tutaj:
+const target = new Date("2026-09-01T00:00:00"); // np. start technikum
+
+// Odliczanie działa co sekundę, ale zawsze liczy od aktualnej daty systemowej
+const interval = setInterval(() => countdown(target), 1000);
+</script>
+
+</body>
+</html>

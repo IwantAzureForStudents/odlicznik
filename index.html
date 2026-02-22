@@ -4,8 +4,24 @@
 <meta charset="UTF-8">
 <title>Odliczanie do daty</title>
 <style>
-  body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; background: #f0f0f0; }
-  #countdown { font-size: 24px; background: #fff; display: inline-block; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+  body { 
+    font-family: Arial, sans-serif; 
+    text-align: center; 
+    padding-top: 50px; 
+    background: #f0f0f0; 
+  }
+  #countdown { 
+    font-size: 22px; 
+    background: #fff; 
+    display: inline-block; 
+    padding: 25px 35px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+  }
+  h1 {
+    color: #333;
+  }
+  span { font-weight: bold; color: #007acc; }
 </style>
 </head>
 <body>
@@ -16,7 +32,7 @@
 <script>
 function countdown(targetDate) {
     const now = new Date();
-    const distance = targetDate - now;
+    let distance = targetDate - now;
 
     if (distance <= 0) {
         document.getElementById("countdown").innerHTML = "Czas minął!";
@@ -25,28 +41,34 @@ function countdown(targetDate) {
     }
 
     // Obliczenia
-    const totalSeconds = Math.floor(distance / 1000);
-    const totalMinutes = Math.floor(totalSeconds / 60);
-    const totalHours = Math.floor(totalMinutes / 60);
-    const totalDays = Math.floor(totalHours / 24);
-    const years = Math.floor(totalDays / 365);
-    const months = Math.floor(totalDays / 30); // przybliżone
-    const weeks = Math.floor(totalDays / 7);
-    const days = totalDays % 30; // reszta dni po miesiącach
-    const hours = totalHours % 24;
-    const minutes = totalMinutes % 60;
-    const seconds = totalSeconds % 60;
+    let seconds = Math.floor(distance / 1000);
+    const years = Math.floor(seconds / (365*24*60*60));
+    seconds -= years * 365*24*60*60;
+    const months = Math.floor(seconds / (30*24*60*60));
+    seconds -= months * 30*24*60*60;
+    const weeks = Math.floor(seconds / (7*24*60*60));
+    seconds -= weeks * 7*24*60*60;
+    const days = Math.floor(seconds / (24*60*60));
+    seconds -= days * 24*60*60;
+    const hours = Math.floor(seconds / 3600);
+    seconds -= hours * 3600;
+    const minutes = Math.floor(seconds / 60);
+    seconds -= minutes * 60;
 
-    document.getElementById("countdown").innerHTML = 
-        years + " lat, " + months + " miesięcy, " + weeks + " tygodni, " +
-        days + " dni, " + hours + " godzin, " + minutes + " minut, " + seconds + " sekund";
+    const el = document.getElementById("countdown");
+    el.innerHTML = 
+        `<span>${years}</span> lat, <span>${months}</span> miesięcy, <span>${weeks}</span> tygodni, ` +
+        `<span>${days}</span> dni, <span>${hours}</span> godzin, <span>${minutes}</span> minut, <span>${seconds}</span> sekund`;
 }
 
 // Wybierz swoją datę docelową tutaj:
-const target = new Date("2026-09-01T00:00:00"); // np. start technikum
+const target = new Date("2026-09-01T00:00:00");
 
-// Odliczanie działa co sekundę, ale zawsze liczy od aktualnej daty systemowej
+// Odliczanie co sekundę
 const interval = setInterval(() => countdown(target), 1000);
+
+// Uruchom od razu, żeby nie czekać pierwszej sekundy
+countdown(target);
 </script>
 
 </body>
